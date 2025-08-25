@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Surprise</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .slide {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      color: white;
+      font-size: 2rem;
+      font-weight: bold;
+      padding: 20px;
+    }
+    .active {
+      display: flex;
+    }
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+    .buttons {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+    }
+    button {
+      background: white;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <div id="slide1" class="slide active">
+    <h1 id="apology">😅 Oops… I’m late!</h1>
+    <p>Sorry for missing your birthday...</p>
+    <div class="buttons">
+      <button onclick="nextSlide(2)">Next ➡️</button>
+    </div>
+  </div>
+
+  <div id="slide2" class="slide">
+    <h1 id="wish">🎉 Happy Birthday 🎂</h1>
+    <p>Wishing you endless happiness and joy!</p>
+    <div class="buttons">
+      <button onclick="prevSlide(1)">⬅️ Back</button>
+      <button onclick="nextSlide(3)">Next ➡️</button>
+    </div>
+  </div>
+
+  <div id="slide3" class="slide">
+    <h1 id="compliment">🌸 You’re amazing 🌸</h1>
+    <p>I’m lucky to have a friend like you ✨<br>Hope this year brings you joy!</p>
+    <div class="buttons">
+      <button onclick="prevSlide(2)">⬅️ Back</button>
+    </div>
+  </div>
+
+  <script>
+    let current = 1;
+
+    // Music
+    const music = new Howl({
+      src: ['https://cdn.pixabay.com/download/audio/2022/03/15/audio_9773abfcd1.mp3?filename=hbd-106114.mp3'],
+      autoplay: true,
+      loop: true,
+      volume: 0.4
+    });
+
+    function nextSlide(n) {
+      document.getElementById("slide" + current).classList.remove("active");
+      current = n;
+      document.getElementById("slide" + current).classList.add("active");
+
+      animateSlide();
+      if (current === 2) throwConfetti();
+    }
+
+    function prevSlide(n) {
+      document.getElementById("slide" + current).classList.remove("active");
+      current = n;
+      document.getElementById("slide" + current).classList.add("active");
+      animateSlide();
+    }
+
+    function animateSlide() {
+      gsap.from("h1", { scale: 0.5, opacity: 0, duration: 0.8, ease: "bounce.out" });
+      gsap.from("p", { y: 50, opacity: 0, duration: 1, ease: "power2.out" });
+    }
+
+    function throwConfetti() {
+      confetti({
+        particleCount: 150,
+        spread: 80,
+        origin: { y: 0.6 }
+      });
+    }
+
+    animateSlide();
+  </script>
+</body>
+</html>
